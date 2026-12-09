@@ -184,6 +184,46 @@ footer { padding: 14px 16px; text-align: center; font-size: 10px; color: var(--b
 .tag-row.ripple { animation: ripple 0.45s ease-out; }
 @keyframes bigpulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
 .tag-row.bigfish { animation: bigpulse 0.4s ease-out 2; }
+
+/* ─── MODE SELECTOR (BASS / MLF / FUN) ─── */
+.mode-bar { padding: 10px 16px 0; }
+.mode-seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface3); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+.mode-btn { background: none; border: none; color: var(--muted); font-family: var(--font-display); font-size: 20px; letter-spacing: 2px; padding: 8px 4px; border-radius: 7px; cursor: pointer; }
+.mode-btn.on { background: var(--accent); color: #000; }
+.mode-desc { font-size: 11px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+/* ─── MULTI-FISH MODES (MLF / FUN) ─── */
+.mf-panel { padding: 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.mf-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.mf-card-title { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.mf-row { display: flex; gap: 8px; align-items: center; }
+.mf-input { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 16px; font-weight: 600; padding: 10px 12px; outline: none; -webkit-appearance: none; min-width: 0; }
+.mf-input:focus { border-color: var(--accent); }
+.mf-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+.mf-btn:active { opacity: 0.8; }
+.angler-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.angler-chip { background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 18px; padding: 6px 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 6px; }
+.angler-chip button { background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 0; line-height: 1; }
+.btn-addfish { width: 100%; background: var(--accent); color: #000; border: none; border-radius: 12px; font-family: var(--font-display); font-size: 26px; letter-spacing: 3px; padding: 14px; cursor: pointer; }
+.btn-addfish:active { opacity: 0.85; transform: scale(0.98); }
+.stand-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.stand-row:first-child { border-top: none; padding-top: 0; }
+.stand-init { font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; color: var(--accent); width: 52px; }
+.stand-count { flex: 1; font-size: 12px; color: var(--muted); }
+.stand-total { font-family: var(--font-display); font-size: 24px; letter-spacing: 1px; }
+.fish-entry { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.fish-entry:first-child { border-top: none; padding-top: 0; }
+.fish-entry.under { opacity: 0.4; }
+.fish-num { color: var(--muted); font-size: 11px; width: 26px; }
+.fish-who { font-weight: 700; letter-spacing: 1px; color: var(--accent); width: 44px; }
+.fish-w { font-family: var(--font-display); font-size: 22px; letter-spacing: 1px; flex: 1; }
+.fish-tag { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 4px; margin-left: 6px; vertical-align: middle; font-family: var(--font-body); }
+.fish-time { font-size: 11px; color: var(--muted); }
+.fish-del { background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 13px; }
+.mf-empty { font-size: 12px; color: var(--muted); text-align: center; padding: 6px 0; }
+.who-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.who-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; padding: 8px 14px; cursor: pointer; }
+.who-btn.on { background: var(--accent2); border-color: var(--accent2); color: #000; }
 </style>
 </head>
 <body>
@@ -199,7 +239,7 @@ footer { padding: 14px 16px; text-align: center; font-size: 10px; color: var(--b
     <button class="btn-hdr icon-btn" onclick="toggleSun()" title="Sunlight mode" id="sun-btn">☀️</button>
     <button class="btn-hdr icon-btn" onclick="openTimerModal()" title="Timer">⏱️</button>
     <button class="btn-hdr icon-btn" onclick="openSettings()" title="Edit tags">⚙️</button>
-    <button class="btn-hdr" onclick="resetAll()">Reset</button>
+    <button class="btn-hdr" onclick="resetCurrent()">Reset</button>
   </div>
 </header>
 
@@ -217,6 +257,57 @@ footer { padding: 14px 16px; text-align: center; font-size: 10px; color: var(--b
   </div>
 </div>
 
+<div class="mode-bar">
+  <div class="mode-seg">
+    <button class="mode-btn" id="mode-bass" onclick="setMode('bass')">BASS</button>
+    <button class="mode-btn" id="mode-mlf" onclick="setMode('mlf')">MLF</button>
+    <button class="mode-btn" id="mode-fun" onclick="setMode('fun')">Fun</button>
+  </div>
+  <div class="mode-desc" id="mode-desc"></div>
+</div>
+
+<!-- MLF / FUN MODE (every fish logged) -->
+<div id="multi-mode" style="display:none">
+  <div class="scoreboard">
+    <div class="score-card"><div class="score-label">Fish</div><div class="score-value accent" id="mf-count">0</div></div>
+    <div class="score-card"><div class="score-label">Total</div><div class="score-value green" id="mf-total">0.00</div></div>
+    <div class="score-card"><div class="score-label">Big Fish</div><div class="score-value gold" id="mf-big">—</div></div>
+    <div class="score-card"><div class="score-label" id="mf-4th-label">Min</div><div class="score-value" id="mf-4th">—</div></div>
+  </div>
+  <div class="mf-panel">
+    <button class="btn-addfish" onclick="openFishModal()">+ ADD FISH</button>
+
+    <div class="mf-card" id="mf-min-card">
+      <div class="mf-card-title">Minimum Weight (MLF)</div>
+      <div class="mf-row">
+        <input class="mf-input" style="flex:1" type="number" inputmode="decimal" step="0.01" min="0" id="mf-min-input" placeholder="e.g. 2.00" onchange="saveMin()">
+        <span style="color:var(--muted);font-size:13px">lbs</span>
+      </div>
+    </div>
+
+    <div class="mf-card">
+      <div class="mf-card-title">Anglers</div>
+      <div class="mf-row">
+        <input class="mf-input" style="flex:1;text-transform:uppercase" type="text" maxlength="3" id="angler-input" placeholder="Initials" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')addAngler()">
+        <button class="mf-btn" onclick="addAngler()">Add</button>
+      </div>
+      <div class="angler-chips" id="angler-chips"></div>
+    </div>
+
+    <div class="mf-card" id="standings-card" style="display:none">
+      <div class="mf-card-title">Standings</div>
+      <div id="standings"></div>
+    </div>
+
+    <div class="mf-card">
+      <div class="mf-card-title"><span>Fish Log</span><span id="mf-log-count"></span></div>
+      <div id="fish-log"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BASS MODE (original cull tracker, unchanged) -->
+<div id="bass-mode">
 <div class="scoreboard">
   <div class="score-card"><div class="score-label">Fish</div><div class="score-value accent" id="fish-count">0</div></div>
   <div class="score-card"><div class="score-label">Limit</div><div class="score-value green" id="limit-weight">—</div></div>
@@ -233,9 +324,10 @@ footer { padding: 14px 16px; text-align: center; font-size: 10px; color: var(--b
   <div class="log-title">Cull History</div>
   <div class="log-list" id="log-list"></div>
 </div>
+</div><!-- /bass-mode -->
 
 <div class="share-section">
-  <button class="btn-share" onclick="shareResults()">📋 Copy Results Summary</button>
+  <button class="btn-share" onclick="shareCurrent()">📋 Copy Results Summary</button>
 </div>
 
 <div class="install-banner" id="static-install-banner">
@@ -274,6 +366,34 @@ footer { padding: 14px 16px; text-align: center; font-size: 10px; color: var(--b
       <button class="numpad-btn" onclick="numInput('0')">0</button>
       <button class="numpad-btn action" onclick="numBackspace()">⌫</button>
       <button class="numpad-btn confirm" style="grid-column:span 3" onclick="confirmWeight()">SET WEIGHT</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD FISH MODAL (MLF / FUN) -->
+<div class="modal-overlay" id="modal-fish" onclick="if(event.target===this)closeFishModal()">
+  <div class="sheet">
+    <div class="sheet-header">
+      <div class="sheet-title">Add Fish</div>
+      <button class="modal-close" onclick="closeFishModal()">✕</button>
+    </div>
+    <div class="timer-set-label" id="who-label">Who caught it?</div>
+    <div class="who-pick" id="who-pick"></div>
+    <div class="numpad-display" id="mf-numpad-display"><span class="placeholder">0.00 lbs</span></div>
+    <div class="numpad-grid">
+      <button class="numpad-btn" onclick="mfNum('1')">1</button>
+      <button class="numpad-btn" onclick="mfNum('2')">2</button>
+      <button class="numpad-btn" onclick="mfNum('3')">3</button>
+      <button class="numpad-btn" onclick="mfNum('4')">4</button>
+      <button class="numpad-btn" onclick="mfNum('5')">5</button>
+      <button class="numpad-btn" onclick="mfNum('6')">6</button>
+      <button class="numpad-btn" onclick="mfNum('7')">7</button>
+      <button class="numpad-btn" onclick="mfNum('8')">8</button>
+      <button class="numpad-btn" onclick="mfNum('9')">9</button>
+      <button class="numpad-btn action" onclick="mfNum('.')">.</button>
+      <button class="numpad-btn" onclick="mfNum('0')">0</button>
+      <button class="numpad-btn action" onclick="mfBack()">⌫</button>
+      <button class="numpad-btn confirm" style="grid-column:span 3" onclick="confirmFish()">ADD FISH</button>
     </div>
   </div>
 </div>
@@ -755,8 +875,225 @@ function toggleSun() {
   saveAll();
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   MLF / FUN MODES — every fish is logged. BASS mode above is untouched.
+   Separate storage keys, so BASS data is never read or changed here.
+   ═══════════════════════════════════════════════════════════════ */
+let mode = 'bass';          // 'bass' | 'mlf' | 'fun'
+let mfFish = [];            // [ { id, w, who, ts } ]
+let anglers = [];           // [ 'GV', 'PB', ... ]
+let lastAngler = null;      // default "who caught it" = last person who caught one
+let mlfMin = 2;             // MLF minimum weight (lbs)
+let mfBuffer = '';
+let mfWho = null;
+
+function mfSave() {
+  try {
+    localStorage.setItem('ct_mode', mode);
+    localStorage.setItem('ct_mf_fish', JSON.stringify(mfFish));
+    localStorage.setItem('ct_mf_anglers', JSON.stringify(anglers));
+    localStorage.setItem('ct_mf_last', lastAngler || '');
+    localStorage.setItem('ct_mf_min', String(mlfMin));
+  } catch(e) {}
+}
+function mfLoad() {
+  try {
+    const m = localStorage.getItem('ct_mode');
+    mode = (m === 'mlf' || m === 'fun') ? m : 'bass';
+    mfFish = JSON.parse(localStorage.getItem('ct_mf_fish') || '[]');
+    anglers = JSON.parse(localStorage.getItem('ct_mf_anglers') || '[]');
+    lastAngler = localStorage.getItem('ct_mf_last') || null;
+    const mn = parseFloat(localStorage.getItem('ct_mf_min'));
+    mlfMin = isNaN(mn) ? 2 : mn;
+  } catch(e) { mode = 'bass'; mfFish = []; anglers = []; }
+}
+
+function fishCounts(f) { return mode !== 'mlf' || f.w >= mlfMin; }
+
+function setMode(m) {
+  mode = m;
+  mfSave();
+  applyMode();
+}
+function applyMode() {
+  ['bass','mlf','fun'].forEach(k => document.getElementById('mode-'+k).classList.toggle('on', k === mode));
+  const multi = mode !== 'bass';
+  document.getElementById('bass-mode').style.display = multi ? 'none' : '';
+  document.getElementById('multi-mode').style.display = multi ? '' : 'none';
+  document.getElementById('mf-min-card').style.display = mode === 'mlf' ? '' : 'none';
+  document.getElementById('mode-desc').textContent =
+    mode === 'bass' ? 'Biggest 5 fish count — cull tags' :
+    mode === 'mlf'  ? 'Every fish at or over the minimum counts' :
+                      'Every fish counts';
+  if (multi) renderMulti();
+}
+
+function renderMulti() {
+  document.getElementById('mf-min-input').value = mlfMin ? mlfMin.toFixed(2) : '';
+  const counted = mfFish.filter(fishCounts);
+  const total = counted.reduce((a,f) => a + f.w, 0);
+  const big = mfFish.length ? mfFish.reduce((a,f) => f.w > a.w ? f : a) : null;
+  document.getElementById('mf-count').textContent = counted.length;
+  document.getElementById('mf-total').textContent = total.toFixed(2);
+  document.getElementById('mf-big').textContent = big ? big.w.toFixed(2) : '—';
+  if (mode === 'mlf') {
+    document.getElementById('mf-4th-label').textContent = 'Min';
+    document.getElementById('mf-4th').textContent = mlfMin.toFixed(2);
+  } else {
+    document.getElementById('mf-4th-label').textContent = 'Avg';
+    document.getElementById('mf-4th').textContent = counted.length ? (total / counted.length).toFixed(2) : '—';
+  }
+
+  // Angler chips
+  const chips = document.getElementById('angler-chips');
+  chips.innerHTML = anglers.length ? '' : '<div class="mf-empty" style="width:100%">Add initials for everyone in the boat</div>';
+  anglers.forEach(a => {
+    const c = document.createElement('span');
+    c.className = 'angler-chip';
+    c.innerHTML = `${escHtml(a)} <button onclick="removeAngler('${escHtml(a)}')">✕</button>`;
+    chips.appendChild(c);
+  });
+
+  // Standings (per angler)
+  const sc = document.getElementById('standings-card');
+  const who = [...new Set([...anglers, ...mfFish.map(f => f.who).filter(Boolean)])];
+  if (who.length) {
+    sc.style.display = '';
+    const rows = who.map(a => {
+      const mine = mfFish.filter(f => f.who === a && fishCounts(f));
+      return { a, n: mine.length, t: mine.reduce((s,f) => s + f.w, 0), big: mine.reduce((m,f) => Math.max(m, f.w), 0) };
+    }).sort((x,y) => y.t - x.t);
+    document.getElementById('standings').innerHTML = rows.map(r => `
+      <div class="stand-row">
+        <div class="stand-init">${escHtml(r.a)}</div>
+        <div class="stand-count">${r.n} fish${r.big ? ' · big ' + r.big.toFixed(2) : ''}</div>
+        <div class="stand-total">${r.t.toFixed(2)}</div>
+      </div>`).join('');
+  } else sc.style.display = 'none';
+
+  // Fish log (newest first)
+  const log = document.getElementById('fish-log');
+  document.getElementById('mf-log-count').textContent = mfFish.length ? mfFish.length + ' caught' : '';
+  if (!mfFish.length) { log.innerHTML = '<div class="mf-empty">No fish yet</div>'; return; }
+  log.innerHTML = mfFish.map((f, i) => ({ f, n: i + 1 })).reverse().map(({ f, n }) => {
+    const under = mode === 'mlf' && f.w < mlfMin;
+    return `
+      <div class="fish-entry ${under ? 'under' : ''}">
+        <div class="fish-num">#${n}</div>
+        <div class="fish-who">${f.who ? escHtml(f.who) : '—'}</div>
+        <div class="fish-w">${f.w.toFixed(2)}${under ? '<span class="fish-tag">UNDER MIN</span>' : ''}</div>
+        <div class="fish-time">${formatTime(f.ts)}</div>
+        <button class="fish-del" onclick="deleteFish('${f.id}')">✕</button>
+      </div>`;
+  }).join('');
+}
+
+function saveMin() {
+  const v = parseFloat(document.getElementById('mf-min-input').value);
+  mlfMin = isNaN(v) || v < 0 ? 0 : v;
+  mfSave(); renderMulti();
+}
+
+function addAngler() {
+  const el = document.getElementById('angler-input');
+  const v = el.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+  if (!v || anglers.includes(v)) { el.value = ''; return; }
+  anglers.push(v);
+  if (!lastAngler) lastAngler = v;
+  el.value = '';
+  mfSave(); renderMulti();
+}
+function removeAngler(a) {
+  anglers = anglers.filter(x => x !== a);
+  if (lastAngler === a) lastAngler = anglers[0] || null;
+  mfSave(); renderMulti();
+}
+
+function openFishModal() {
+  mfBuffer = '';
+  mfWho = anglers.includes(lastAngler) ? lastAngler : (anglers[0] || null);
+  renderWhoPick();
+  mfUpdateDisplay();
+  document.getElementById('modal-fish').classList.add('open');
+}
+function closeFishModal() { document.getElementById('modal-fish').classList.remove('open'); mfBuffer = ''; }
+function renderWhoPick() {
+  const box = document.getElementById('who-pick');
+  document.getElementById('who-label').style.display = anglers.length ? '' : 'none';
+  box.innerHTML = '';
+  anglers.forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'who-btn' + (a === mfWho ? ' on' : '');
+    b.textContent = a;
+    b.onclick = () => { mfWho = a; renderWhoPick(); };
+    box.appendChild(b);
+  });
+}
+function mfNum(ch) {
+  if (ch === '.' && mfBuffer.includes('.')) return;
+  if (mfBuffer.length >= 6) return;
+  const p = mfBuffer.split('.');
+  if (p[1] !== undefined && p[1].length >= 2) return;
+  mfBuffer += ch; mfUpdateDisplay();
+}
+function mfBack() { mfBuffer = mfBuffer.slice(0, -1); mfUpdateDisplay(); }
+function mfUpdateDisplay() {
+  document.getElementById('mf-numpad-display').innerHTML =
+    mfBuffer ? mfBuffer + ' lbs' : '<span class="placeholder">0.00 lbs</span>';
+}
+function confirmFish() {
+  const w = parseFloat(mfBuffer);
+  if (isNaN(w) || w <= 0) { closeFishModal(); return; }
+  const prevBig = mfFish.reduce((m,f) => Math.max(m, f.w), 0);
+  mfFish.push({ id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), w, who: mfWho, ts: Date.now() });
+  if (mfWho) lastAngler = mfWho;
+  mfSave(); renderMulti(); closeFishModal();
+  if (w > prevBig) showBigFishAlert();
+}
+function deleteFish(id) {
+  const f = mfFish.find(x => x.id === id);
+  if (!f || !confirm(`Delete ${f.w.toFixed(2)} lb fish${f.who ? ' (' + f.who + ')' : ''}?`)) return;
+  mfFish = mfFish.filter(x => x.id !== id);
+  mfSave(); renderMulti();
+}
+
+function resetCurrent() {
+  if (mode === 'bass') { resetAll(); return; }
+  if (!confirm('Clear all logged fish? (Anglers and minimum stay set)')) return;
+  mfFish = [];
+  mfSave(); renderMulti();
+}
+
+function shareCurrent() {
+  if (mode === 'bass') { shareResults(); return; }
+  const counted = mfFish.filter(fishCounts);
+  const total = counted.reduce((a,f) => a + f.w, 0);
+  const big = mfFish.length ? mfFish.reduce((a,f) => f.w > a.w ? f : a) : null;
+  const who = [...new Set([...anglers, ...mfFish.map(f => f.who).filter(Boolean)])];
+  const rows = who.map(a => {
+    const mine = mfFish.filter(f => f.who === a && fishCounts(f));
+    return { a, n: mine.length, t: mine.reduce((s,f) => s + f.w, 0) };
+  }).sort((x,y) => y.t - x.t);
+  const lines = [
+    mode === 'mlf' ? `🎣 MLF RESULTS (min ${mlfMin.toFixed(2)} lbs)` : '🎣 FUN DAY RESULTS',
+    '─────────────────────',
+    ...rows.map(r => `${r.a}: ${r.n} fish — ${r.t.toFixed(2)} lbs`),
+    rows.length ? '─────────────────────' : '',
+    `Boat: ${counted.length} fish  |  Total: ${total.toFixed(2)} lbs`,
+    big ? `Big Fish: ${big.w.toFixed(2)} lbs${big.who ? ' (' + big.who + ')' : ''}` : '',
+    '',
+    '📱 via Cull Tracker'
+  ].filter(l => l !== '' || true);
+  const text = lines.join('\n');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => alert('Results copied to clipboard!')).catch(() => fallbackCopy(text));
+  } else { fallbackCopy(text); }
+}
+
 /* ─── INIT ─── */
 loadAll();
+mfLoad();
+applyMode();
 if (sunMode) { document.body.classList.add('sun'); document.getElementById('sun-btn').textContent = '🌙'; }
 buildGrid();
 updateScoreboard();
