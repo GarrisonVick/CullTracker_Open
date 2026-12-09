@@ -224,6 +224,16 @@ footer { padding: 14px 16px; text-align: center; font-size: 10px; color: var(--b
 .who-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .who-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; padding: 8px 14px; cursor: pointer; }
 .who-btn.on { background: var(--accent2); border-color: var(--accent2); color: #000; }
+
+/* ─── MODE COLORS — BASS keeps the original blue; MLF light red, Fun gray ─── */
+body.mode-mlf { --accent: #ff7a85; }
+body.mode-fun { --accent: #a9b4c4; }
+body.sun.mode-mlf { --accent: #c8323f; }
+body.sun.mode-fun { --accent: #5b6676; }
+body.mode-mlf .mode-btn.on, body.mode-mlf .btn-addfish, body.mode-mlf .numpad-btn.confirm { color: #1a0306; }
+body.mode-mlf .numpad-btn.confirm:active, body.mode-fun .numpad-btn.confirm:active { opacity: 0.85; background: var(--accent); }
+body.sun.mode-mlf .mode-btn.on, body.sun.mode-mlf .btn-addfish, body.sun.mode-mlf .numpad-btn.confirm,
+body.sun.mode-fun .mode-btn.on, body.sun.mode-fun .btn-addfish, body.sun.mode-fun .numpad-btn.confirm { color: #fff; }
 </style>
 </head>
 <body>
@@ -918,6 +928,8 @@ function setMode(m) {
 function applyMode() {
   ['bass','mlf','fun'].forEach(k => document.getElementById('mode-'+k).classList.toggle('on', k === mode));
   const multi = mode !== 'bass';
+  document.body.classList.toggle('mode-mlf', mode === 'mlf');
+  document.body.classList.toggle('mode-fun', mode === 'fun');
   document.getElementById('bass-mode').style.display = multi ? 'none' : '';
   document.getElementById('multi-mode').style.display = multi ? '' : 'none';
   document.getElementById('mf-min-card').style.display = mode === 'mlf' ? '' : 'none';
